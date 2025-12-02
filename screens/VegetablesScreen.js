@@ -2,7 +2,7 @@
 import 'react-native-gesture-handler';
 import React from 'react';
 import { Text, View, Image, TouchableOpacity, ScrollView,StyleSheet } from 'react-native';
-import { styles } from '../navigation/DrawerNavigator';
+import { styles } from '../navigation/TabNavigator';
 
 export default function VegetablesScreen() {
     const vegetables = [
@@ -15,9 +15,21 @@ export default function VegetablesScreen() {
     ];
   
     return (
-      <ScrollView style={styles.container}>
-        
-      </ScrollView>
+        <ScrollView style={styles.container}>
+			<Text style={styles.title}>Fresh vegetables directy from farmers land</Text>
+			{vegetables.map((veg, index) => (
+				<View key={index} style={styles.itemContainer}>
+					<Image source={{ uri: veg.image }} style={styles.image} />
+					<View style={styles.details}>
+						<Text style={styles.name}>{veg.name}</Text>
+						<Text style={styles.price}>{veg.price}</Text>
+						<TouchableOpacity style={styles.button} onPress={() => alert(`${veg.name} added to cart`)}>
+							<Text style={styles.buttonText}>Add To Cart</Text>
+						</TouchableOpacity>
+					</View>
+				</View>
+			))}
+        </ScrollView>
     );
   }
  
